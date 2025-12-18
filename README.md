@@ -1,88 +1,82 @@
-# VeganWeek - 素食挑战加密记录 DApp
+# VeganWeek - Privacy-Preserving Vegan Challenge DApp
 
-基于 FHEVM 全同态加密技术的素食挑战 DApp。
+A decentralized application built on Ethereum using FHEVM (Fully Homomorphic Encryption Virtual Machine) technology for privacy-preserving vegan challenges.
 
-## 项目结构
+## Project Structure
 
 ```
-action/
-├── contracts/     # 智能合约（Hardhat + FHEVM）
-└── frontend/      # 前端应用（React + Vite + FHEVM SDK）
+contracts/     # Smart contracts (Hardhat + FHEVM)
+frontend/      # Frontend application (React + Vite + FHEVM SDK)
 ```
 
-## 快速开始
+## Quick Start
 
-### 1. 启动 Hardhat 节点（FHEVM）
+### 1. Start Hardhat Node (FHEVM)
 
-在 `contracts` 目录下：
+In the `contracts` directory:
 
 ```bash
 cd contracts
 npx hardhat node --verbose
 ```
 
-这会启动一个支持 FHEVM 的本地 Hardhat 节点（端口 8545）。
+This starts a local Hardhat node with FHEVM support (port 8545).
 
-### 2. 部署合约
+### 2. Deploy Contracts
 
-在另一个终端，同样在 `contracts` 目录下：
+In another terminal, in the `contracts` directory:
 
 ```bash
 npx hardhat deploy --network localhost
 ```
 
-### 3. 生成 ABI
+### 3. Generate ABI
 
-在 `frontend` 目录下：
+In the `frontend` directory:
 
 ```bash
 cd ../frontend
 npm run genabi
 ```
 
-这会从部署信息中生成合约 ABI 和地址映射。
+This generates contract ABI and address mappings from deployment info.
 
-### 4. 启动前端
+### 4. Start Frontend
 
 ```bash
 npm run dev:mock
 ```
 
-前端会在 `http://localhost:3000` 启动。
+Frontend will start at `http://localhost:3000`.
 
-## 技术栈
+## Tech Stack
 
-### 合约层
+### Contract Layer
 - Hardhat
 - @fhevm/solidity ^0.9.1
 - @fhevm/hardhat-plugin ^0.3.0-1
 - @fhevm/mock-utils 0.3.0-3
 
-### 前端层
+### Frontend Layer
 - React + Vite
 - Tailwind CSS
 - @zama-fhe/relayer-sdk 0.3.0-5
 - @fhevm/mock-utils 0.3.0-1
 - ethers.js ^6.15.0
 
-## 注意事项
+## Features
 
-1. **本地运行**：使用 `dev:mock` 模式，需要先启动 Hardhat 节点
-2. **测试网运行**：使用 `dev` 模式，需要配置 Sepolia 网络
-3. **依赖版本**：确保使用正确的 FHEVM 版本，避免依赖冲突
+- Privacy-preserving challenge tracking using fully homomorphic encryption
+- Daily progress recording with encrypted data storage
+- Achievement badges and rewards
+- Community leaderboard
+- Sepolia testnet deployment ready
 
-## 当前状态
+## Deployment
 
-✅ 合约代码已完成
-✅ 前端基础结构已完成
-✅ FHEVM 集成代码已完成
-⚠️ 需要解决依赖冲突问题后运行
+- **Contract Address (Sepolia)**: `0xe3cC965a7E35426eeF4aE3D8187C56614b2A57D4`
+- **Frontend**: Deployed on Vercel at https://veganweek.vercel.app
 
-## 下一步
+## License
 
-1. 解决合约编译的依赖问题
-2. 完成 useVeganChallenge Hook
-3. 实现完整的 UI 组件
-4. 测试加密解密流程
-
-
+MIT
